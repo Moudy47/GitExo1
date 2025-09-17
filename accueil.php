@@ -1,19 +1,20 @@
 <?php
-$prenom = $_POST['prenom'];
-$nom = $_POST['nom']
+// Récupération des informations envoyées par login.html
+$login = $_POST['login'];
+$password = $_POST['password'];
+
+// On récupère le nom du serveur (utile pour construire l'URL de redirection)
+$host = $_SERVER['HTTP_HOST'];
+$uri = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
+
+// Vérification du login et mot de passe
+if ($login === "admin" && $password === "azerty") {
+    // Redirection vers profil.html
+    header("Location: http://$host$uri/profil.html");
+    exit();
+} else {
+    // Redirection vers index.html
+    header("Location: http://$host$uri/index.html");
+    exit();
+}
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Accueil</title>
-</head>
-<body>
-
-<h1>Bonjour <?php echo ($prenom . ' ' . $nom); ?> !</h1>
-
-<p>Merci d'avoir renseigné vos informations.</p>
-
-</body>
-</html>
